@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { db } from "../db/db.js";
-import {getMatchStatus} from "../utils/match-status.js";
+import { getMatchStatus } from "../utils/match-status.js";
 
 import { matches } from "../db/schema.js";
 import {
@@ -25,7 +25,7 @@ matchRouter.get("/", async (req, res) => {
     }
 
     const limit = Math.min(parsed.data.limit ?? 50, MAX_LIMIT);
-    
+
     try {
         const data = await db
             .select()
@@ -60,7 +60,9 @@ matchRouter.post('/', async (req, res) => {
             awayScore: awayScore ?? 0,
             status: getMatchStatus(startTime, endTime),
         }).returning();
-
+        if (res.app.locals.broadcastMatchCreated) {
+            res.app.locals.broadcastMatchCreated(event);
+        }
         res.status(201).json({ data: event });
     } catch (e) {
         res.status(500).json({ error: 'Failed to create match.', details: JSON.stringify(e) });

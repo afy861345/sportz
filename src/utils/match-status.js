@@ -15,6 +15,7 @@ export function getMatchStatus(startTime, endTime, now = new Date()) {
     if (now >= end) {
         return MATCH_STATUS.FINISHED;
     }
-
+    return MATCH_STATUS.LIVE;
 }
+
 
